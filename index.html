@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДИНАСТИЯ — Архив преемственности</title>
+  <style>
+    :root {
+      --bg-peach: #f4dfd0;
+      --bg-sage: #dcece4;
+      --bg-lavender: #e0e7f5;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(214, 206, 194, 0.75);
+      --text-main: #1f1e1c;
+      --text-muted: #5c5852;
+      --accent-terracotta: #c8553d;
+      --accent-sage: #2e6f5e;
+      --accent-cobalt: #2b59c3;
+      --accent-ochre: #b87d24;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(31, 30, 28, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 12% 18%, var(--bg-peach) 0%, transparent 48%),
+        radial-gradient(circle at 86% 22%, var(--bg-lavender) 0%, transparent 50%),
+        radial-gradient(circle at 52% 88%, var(--bg-sage) 0%, transparent 55%),
+        #f8f5f0;
+      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-orb-1 {
+      width: 340px;
+      height: 340px;
+      background: #ecc7b0;
+      top: -80px;
+      left: -60px;
+    }
+
+    .bg-orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #c7d6f0;
+      top: 35%;
+      right: -100px;
+    }
+
+    .bg-orb-3 {
+      width: 320px;
+      height: 320px;
+      background: #bfe0d0;
+      bottom: -80px;
+      left: 25%;
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid rgba(31, 30, 28, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .brand span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-terracotta);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-btn.active {
+      color: var(--text-main);
+      font-weight: 600;
+      background: var(--card-bg);
+      border-color: var(--card-border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    main {
+      flex: 1;
+      padding: 36px 0 48px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-terracotta);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #2d2b28;
+      margin-bottom: 16px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .inline-link {
+      color: var(--accent-cobalt);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(43, 89, 195, 0.35);
+      cursor: pointer;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .inline-link:hover {
+      color: var(--accent-terracotta);
+      border-bottom-color: var(--accent-terracotta);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(31, 30, 28, 0.06);
+      border-color: rgba(31, 30, 28, 0.25);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .tag-doc {
+      background: rgba(43, 89, 195, 0.12);
+      color: var(--accent-cobalt);
+    }
+
+    .tag-thing {
+      background: rgba(200, 85, 61, 0.12);
+      color: var(--accent-terracotta);
+    }
+
+    .tag-memory {
+      background: rgba(46, 111, 94, 0.12);
+      color: var(--accent-sage);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 20px;
+      font-family: inherit;
+    }
+
+    .back-btn:hover {
+      background: #ffffff;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.94rem;
+    }
+
+    .meta-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(31, 30, 28, 0.08);
+    }
+
+    .meta-table td:first-child {
+      color: var(--text-muted);
+      width: 38%;
+    }
+
+    .meta-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .note-item {
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(31, 30, 28, 0.08);
+    }
+
+    .note-item:first-child {
+      padding-top: 0;
+    }
+
+    .note-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .note-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid rgba(31, 30, 28, 0.08);
+      padding: 22px 0 30px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <header>
+    <div class="wrapper header-inner">
+      <a class="brand" data-route="home">ДИНАСТИЯ<span></span></a>
+      <nav aria-label="Основная навигация">
+        <button type="button" class="nav-btn active" data-route="home">Главная</button>
+        <button type="button" class="nav-btn" data-route="manifesto">Манифест</button>
+        <button type="button" class="nav-btn" data-route="catalog">Каталог</button>
+        <button type="button" class="nav-btn" data-route="notes">Заметки</button>
+        <button type="button" class="nav-btn" data-route="about">О проекте</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrapper" id="app"></div>
+  </main>
+
+  <footer>
+    <div class="wrapper footer-inner">
+      <div>ДИНАСТИЯ · Составитель: Филатов А.А., 2026</div>
+      <div>
+        <a class="inline-link" data-route="manifesto">Манифест</a> ·
+        <a class="inline-link" data-route="catalog">Каталог</a> ·
+        <a class="inline-link" data-route="about">Выходные данные</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const ITEMS = [
+        {
+          id: "item-01",
+          code: "АРХ-01",
+          category: "doc",
+          categoryLabel: "Документы",
+          tagClass: "tag-doc",
+          title: "Сургучная грамота 1894 года",
+          summary: "Сложенный вчетверо лист плотной тряпичной бумаги с оттиском фамильного перстня.",
+          year: "1894",
+          location: "Папка № 1, верхняя полка",
+          details:
+            "Документ подтверждает передачу семейной библиотеки и чертежных инструментов старшему сыну. Чернила выцвели до оттенка жженой умбры, но водяной знак бумажной фабрики отчетливо читается на просвет.",
+          relatedRoute: "item-03",
+          relatedTitle: "Механический хронометр"
+        },
+        {
+          id: "item-02",
+          code: "АРХ-02",
+          category: "memory",
+          categoryLabel: "Память",
+          tagClass: "tag-memory",
+          title: "План усадебного сада на холме",
+          summary: "Карандашный набросок аллей, высаженных в честь рождения трех поколений.",
+          year: "1927",
+          location: "Тубус из темного картона",
+          details:
+            "На полях кальки указаны породы деревьев и годы посадки: липовая аллея вдоль южной ограды и два дуба у колодца. Схема использовалась как ориентир при восстановлении границы участка.",
+          relatedRoute: "notes",
+          relatedTitle: "Раздел «Заметки»"
+        },
+        {
+          id: "item-03",
+          code: "АРХ-03",
+          category: "thing",
+          categoryLabel: "Вещи",
+          tagClass: "tag-thing",
+          title: "Карманный хронометр без стрелки",
+          summary: "Латунный корпус с гравировкой инициалов на внутренней крышке.",
+          year: "1911",
+          location: "Шкатулка с бархатной подкладкой",
+          details:
+            "Механизм сохранил плавный ход пружины, однако минутная стрелка была утрачена при переезде в 1941 году. Внутри крышки вырезаны четыре даты поверки у часового мастера.",
+          relatedRoute: "item-01",
+          relatedTitle: "Сургучная грамота 1894 года"
+        },
+        {
+          id: "item-04",
+          code: "АРХ-04",
+          category: "doc",
+          categoryLabel: "Документы",
+          tagClass: "tag-doc",
+          title: "Тетрадь поправок и маргиналий",
+          summary: "Записи на полях книг, собранные за семьдесят лет чтения одной библиотеки.",
+          year: "1958",
+          location: "Стеллаж Б, ячейка 4",
+          details:
+            "Сводная тетрадь, куда выписывались наиболее точные замечания, сделанные разными почерками на страницах семейных книг. Каждая запись сопровождается инициалами и годом.",
+          relatedRoute: "manifesto",
+          relatedTitle: "Манифест архива"
+        }
+      ];
+
+      let currentRoute = "home";
+      let currentFilter = "all";
+
+      function renderHome() {
+        return `
+          <section class="card">
+            <span class="eyebrow">Редакционный архив поколений</span>
+            <h1>ДИНАСТИЯ — тихая хроника вещей, писем и преемственности</h1>
+            <p>
+              Этот каталог собирает фрагменты частной истории: документы, семейные маршруты и предметы,
+              которые пережили своих первых владельцев. Ознакомьтесь с принципами отбора в
+              <a class="inline-link" data-route="manifesto">манифесте проекта</a> или перейдите напрямую в
+              <a class="inline-link" data-route="catalog">каталог реликвий</a>.
+            </p>
+            <p>
+              Каждая карточка связана перекрестными ссылками с <a class="inline-link" data-route="notes">архивными заметками</a>,
+              где фиксируются детали происхождения, почерки и география перемещений.
+            </p>
+          </section>
+
+          <section class="card">
+            <h2>Избранные единицы хранения</h2>
+            <div class="grid-2">
+              ${ITEMS.slice(0, 2)
+                .map(
+                  (item) => `
+                <article class="mini-card" data-route="${item.id}">
+                  <div>
+                    <span class="tag ${item.tagClass}">${item.categoryLabel} · ${item.code}</span>
+                    <h3>${item.title}</h3>
+                    <p style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);">${item.summary}</p>
+                  </div>
+                  <span class="inline-link" style="margin-top: 12px; width: fit-content;">Открыть карточку →</span>
+                </article>
+              `
+                )
+                .join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderManifesto() {
+        return `
+          <section class="card">
+            <span class="eyebrow">Принципы собрания</span>
+            <h1>Манифест «Династии»</h1>
+            <p>
+              <strong>1. Точность важнее масштаба.</strong> Одна сохраненная квитанция или пометка на полях книги
+              говорит о времени больше, чем парадный портрет. Поэтому в <a class="inline-link" data-route="catalog">каталоге</a>
+              представлены только подлинные бытовые свидетельства.
+            </p>
+            <p>
+              <strong>2. Связность вместо разрозненности.</strong> Любой предмет существует в контексте:
+              письмо объясняет происхождение вещи, а <a class="inline-link" data-route="notes">заметки хранителя</a>
+              восстанавливают маршрут между поколениями.
+            </p>
+            <p>
+              <strong>3. Открытая структура.</strong> Архив не претендует на завершенность. Новые записи добавляются
+              по мере разбора бумаг, а общие сведения о составлении доступны в разделе
+              <a class="inline-link" data-route="about">«О проекте»</a>.
+            </p>
+          </section>
+        `;
+      }
+
+      function renderCatalog() {
+        const filtered =
+          currentFilter === "all"
+            ? ITEMS
+            : ITEMS.filter((item) => item.category === currentFilter);
+
+        return `
+          <section class="card">
+            <span class="eyebrow">Опись фонда</span>
+            <h1>Каталог реликвий</h1>
+            <p>Выберите категорию или откройте любую карточку для просмотра подробного описания и связей.</p>
+
+            <div class="filters">
+              <button type="button" class="filter-btn ${currentFilter === "all" ? "active" : ""}" data-filter="all">Все записи (${ITEMS.length})</button>
+              <button type="button" class="filter-btn ${currentFilter === "doc" ? "active" : ""}" data-filter="doc">Документы</button>
+              <button type="button" class="filter-btn ${currentFilter === "thing" ? "active" : ""}" data-filter="thing">Вещи</button>
+              <button type="button" class="filter-btn ${currentFilter === "memory" ? "active" : ""}" data-filter="memory">Память</button>
+            </div>
+
+            <div class="grid-2">
+              ${filtered
+                .map(
+                  (item) => `
+                <article class="mini-card" data-route="${item.id}">
+                  <div>
+                    <span class="tag ${item.tagClass}">${item.categoryLabel} · ${item.year}</span>
+                    <h3>${item.title}</h3>
+                    <p style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);">${item.summary}</p>
+                  </div>
+                  <span class="inline-link" style="margin-top: 12px; width: fit-content;">Подробнее (${item.code}) →</span>
+                </article>
+              `
+                )
+                .join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderNotes() {
+        return `
+          <section class="card">
+            <span class="eyebrow">Рабочий журнал</span>
+            <h1>Архивные заметки</h1>
+
+            <div class="note-item">
+              <span class="note-date">Запись № 14 · Сверка почерков</span>
+              <h2>О полях старых книг</h2>
+              <p>
+                При разборе стеллажа удалось сопоставить почерк в
+                <a class="inline-link" data-route="item-04">тетради поправок (АРХ-04)</a> с подписью на обороте
+                <a class="inline-link" data-route="item-01">сургучной грамоты (АРХ-01)</a>. Обе записи сделаны одним человеком с разницей в сорок лет.
+              </p>
+            </div>
+
+            <div class="note-item">
+              <span class="note-date">Запись № 19 · Топография</span>
+              <h2>Липовая аллея и старый колодец</h2>
+              <p>
+                Сверка <a class="inline-link" data-route="item-02">плана усадебного сада (АРХ-02)</a> с современными картами показала,
+                что два крайних дерева сохранились до наших дней и служат точным ориентиром северной границы.
+              </p>
+            </div>
+
+            <div class="note-item">
+              <span class="note-date">Запись № 23 · Реставрация</span>
+              <h2>Клеймо часовой мастерской</h2>
+              <p>
+                На внутренней крышке <a class="inline-link" data-route="item-03">карманного хронометра (АРХ-03)</a> обнаружена
+                микроскопическая отметка о чистке баланса осенью 1924 года. Полный список разделов доступен на
+                <a class="inline-link" data-route="about">странице проекта</a>.
+              </p>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderAbout() {
+        return `
+          <section class="card">
+            <span class="eyebrow">Справка и структура</span>
+            <h1>О проекте «ДИНАСТИЯ»</h1>
+            <p>
+              Минималистичный веб-архив, созданный для бережной систематизации семейных документов,
+              предметов и текстовых свидетельств с быстрой перекрестной навигацией между разделами.
+            </p>
+
+            <table class="meta-table">
+              <tbody>
+                <tr>
+                  <td>Название архива</td>
+                  <td><strong>ДИНАСТИЯ</strong></td>
+                </tr>
+                <tr>
+                  <td>Составитель и автор</td>
+                  <td><strong>Филатов А.А.</strong></td>
+                </tr>
+                <tr>
+                  <td>Год публикации</td>
+                  <td>2026</td>
+                </tr>
+                <tr>
+                  <td>Карта разделов</td>
+                  <td>
+                    <a class="inline-link" data-route="home">Главная</a> ·
+                    <a class="inline-link" data-route="manifesto">Манифест</a> ·
+                    <a class="inline-link" data-route="catalog">Каталог</a> ·
+                    <a class="inline-link" data-route="notes">Заметки</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      function renderItemDetail(item) {
+        return `
+          <button type="button" class="back-btn" data-route="catalog">← Назад в каталог</button>
+          <section class="card">
+            <span class="tag ${item.tagClass}">${item.categoryLabel} · ${item.code}</span>
+            <h1>${item.title}</h1>
+            <p>${item.details}</p>
+
+            <table class="meta-table">
+              <tbody>
+                <tr>
+                  <td>Датировка</td>
+                  <td>${item.year} год</td>
+                </tr>
+                <tr>
+                  <td>Место хранения</td>
+                  <td>${item.location}</td>
+                </tr>
+                <tr>
+                  <td>Связанный материал</td>
+                  <td><a class="inline-link" data-route="${item.relatedRoute}">${item.relatedTitle}</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      function updateNavState(route) {
+        const navButtons = document.querySelectorAll(".nav-btn");
+        const activeTab = route.startsWith("item-") ? "catalog" : route;
+        navButtons.forEach((btn) => {
+          if (btn.getAttribute("data-route") === activeTab) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      }
+
+      function render() {
+        const app = document.getElementById("app");
+        if (!app) return;
+
+        if (currentRoute === "home") {
+          app.innerHTML = renderHome();
+        } else if (currentRoute === "manifesto") {
+          app.innerHTML = renderManifesto();
+        } else if (currentRoute === "catalog") {
+          app.innerHTML = renderCatalog();
+        } else if (currentRoute === "notes") {
+          app.innerHTML = renderNotes();
+        } else if (currentRoute === "about") {
+          app.innerHTML = renderAbout();
+        } else if (currentRoute.startsWith("item-")) {
+          const found = ITEMS.find((i) => i.id === currentRoute);
+          app.innerHTML = found ? renderItemDetail(found) : renderCatalog();
+        } else {
+          app.innerHTML = renderHome();
+        }
+
+        updateNavState(currentRoute);
+      }
+
+      document.body.addEventListener("click", function (event) {
+        const filterTarget = event.target.closest("[data-filter]");
+        if (filterTarget) {
+          event.preventDefault();
+          currentFilter = filterTarget.getAttribute("data-filter") || "all";
+          render();
+          return;
+        }
+
+        const routeTarget = event.target.closest("[data-route]");
+        if (routeTarget) {
+          event.preventDefault();
+          const nextRoute = routeTarget.getAttribute("data-route");
+          if (nextRoute) {
+            currentRoute = nextRoute;
+            render();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
